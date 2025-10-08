@@ -4,6 +4,7 @@ import { context } from '../../context/AppContext'
 import { Link, useNavigate } from 'react-router-dom';
 import { token } from '../../helpers/GetToken'
 import Button from '../shared/StyledButton';
+import LoginButton from '../shared/LoginButton';
 const AdminHeader = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -14,7 +15,7 @@ const AdminHeader = () => {
         { path: '/', label: 'Home' },
         { path: '/about', label: 'About' },
         { path: '/products', label: 'Products' },
-        { path: '/pricing', label: 'Pricing' },
+        { path: '/cart', label: 'Cart' },
         { path: '/contact', label: 'Contact' },
     ];
     // const defaultUser = {a
@@ -73,8 +74,9 @@ const AdminHeader = () => {
                                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                                     className="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors duration-200 group"
                                 >
+                                    {console.log('fk', currentUser)}
                                     <img
-                                        src={currentUser && currentUser.profile_image_url}
+                                        src={currentUser.profile_image_url && `http://localhost:8000/${currentUser.profile_image_url}`}
                                         alt={currentUser && currentUser.name}
                                         className="w-9 h-9 rounded-full object-cover ring-2 ring-gray-200 group-hover:ring-blue-500 transition-all duration-200"
                                     />
@@ -89,7 +91,8 @@ const AdminHeader = () => {
                                 </button>) : (
                                 <div><Link to='/login'>
                                     {/* <button type="button" class="text-white bg-gradient-to-br from-purple-600 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 cursor-pointer">Sign In</button> */}
-                                    <Button text={'Login'}/>
+                                    {/* <Button text={'Login'}/> */}
+                                    <LoginButton />
                                 </Link></div>
                             )}
 
@@ -119,13 +122,13 @@ const AdminHeader = () => {
                                                 <User className="w-4 h-4 text-gray-400" />
                                                 <span>Profile</span>
                                             </Link>
-                                            <a
-                                                href="#"
+                                            <Link
+                                                to='settings'
                                                 className="flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150"
                                             >
                                                 <Settings className="w-4 h-4 text-gray-400" />
                                                 <span>Settings</span>
-                                            </a>
+                                            </Link>
                                         </div>
                                         <div className="border-t border-gray-100 pt-2" >
                                             <a

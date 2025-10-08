@@ -16,6 +16,11 @@ import axios from 'axios'
 import NotFoundPage from './pages/NotFound'
 import AddProductPage from './pages/formpages/AddProductPage'
 import HomePage from './pages/HomePage'
+import Register from './components/pages/auth/RegisterScreen'
+import SettingsPage from './pages/SettingsPage'
+import CartPage from './pages/CartPage'
+import Cart from './pages/CartStatus'
+import PaymentPage from './pages/PaymentPage'
 function Layout({ toast, setToast }) {
   return (
     <div className='layout'>
@@ -24,7 +29,6 @@ function Layout({ toast, setToast }) {
         <Outlet />
         {/* <HomePage /> */}
       </main>
-      {/* <HomePage /> */}
       <Footer />
       <Toast message={toast.message} type={toast.type} onClose={() => setToast({ message: "", type: "info" })} />
     </div>
@@ -63,9 +67,14 @@ function App() {
       <Route path='/' element={<Layout toast={toast} setToast={setToast} />}>
         <Route index element={<HomePage />} />
         <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
         <Route path='about' element={<AboutPage />} />
         <Route path='profile' element={<Profile />} />
         <Route path='contact' element={<ContactPage />} />
+        <Route path='settings' element={<SettingsPage />} />
+        <Route path='payment' element={<PaymentPage />} />
+        <Route path='/cart' element={<CartPage />} />
+        <Route path='cartadmin' element={<Cart />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/productscard" element={<ProductCard />} />

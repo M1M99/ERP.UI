@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Search, Filter, TrendingUp, TrendingDown, Package, CheckCircle, XCircle, Plus } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 interface Product {
   id: number;
@@ -19,6 +19,8 @@ export const Products = () => {
   const [orderByPrice, setOrderByPrice] = useState<'asc' | 'desc' | ''>('');
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams();
+
   useEffect(() => {
     setLoading(true);
     let url = 'http://localhost:8000/api/products';
@@ -38,7 +40,14 @@ export const Products = () => {
       })
       .catch(() => setLoading(false));
   }, [search, isActive, orderByPrice]);
+  useEffect(() => {
+    const params: any = {};
+    if (search) params.search = search;
+    if (isActive !== null) params.is_active = String(isActive);
+    if (orderByPrice) params.order_by_price = orderByPrice;
 
+    setSearchParams(params);
+  }, [search, isActive, orderByPrice]);
   const filteredProducts = products.filter(p => {
     const matchesSearch = search.trim() === "" ||
       (p.name && p.name.toLowerCase().includes(search.toLowerCase())) ||
@@ -48,9 +57,11 @@ export const Products = () => {
 
     return matchesSearch && matchesActive;
   });
+  const backendUrl = 'http://localhost:8000';
 
+  const getImageUrl = (path: string) => `${backendUrl}${path}`;
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 ">
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           <div className="mb-8">
@@ -64,7 +75,7 @@ export const Products = () => {
             <p className="text-slate-600 text-lg">Browse and filter our complete product inventory</p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 mb-8">
+          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 mb-8 transition-all duration-700 ease-out animate-fadeIn">
             <div className="grid md:grid-cols-3 gap-6">
               <div className="md:col-span-2">
                 <label className="block text-sm font-semibold text-slate-700 mb-2">
@@ -103,23 +114,24 @@ export const Products = () => {
               </div>
             </div>
 
-            <div className="mt-6 pt-6 border-t border-slate-200">
-              <label className="inline-flex items-center cursor-pointer group">
-                <input
-                  type="checkbox"
-                  checked={isActive === true}
-                  onChange={(e) => setIsActive(e.target.checked ? true : null)}
-                  className="w-5 h-5 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer transition"
-                />
-                <span className="ml-3 text-sm font-medium text-slate-700 group-hover:text-slate-900 transition">
-                  Show only active products
-                </span>
-              </label>
-            </div>
+         <div className="mt-6 pt-6 border-t border-slate-200">
+  <label className="inline-flex items-center cursor-pointer group">
+    <input
+      type="checkbox"
+      checked={isActive === true}
+      onChange={() => setIsActive(prev => !prev)}
+      className="w-5 h-5 text-blue-600 bg-slate-100 border-slate-300 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer transition"
+    />
+    <span className="ml-3 text-sm font-medium text-slate-700 group-hover:text-slate-900 transition">
+      {isActive ? "Showing only active products" : "Showing only inactive products"}
+    </span>
+  </label>
+</div>
+
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-20">
+            <div className="flex items-center justify-center py-20 ">
               <div className="animate-spin rounded-full h-16 w-16 border-4 border-slate-200 border-t-blue-600"></div>
             </div>
           ) : filteredProducts.length === 0 ? (
@@ -138,7 +150,8 @@ export const Products = () => {
                 >
                   <div className="aspect-video bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center relative overflow-hidden">
                     {product.images && product.images.length > 0 ? (
-                      <img src={product.images[0].url} alt={product.name} className="w-full h-full object-cover" />
+                      <img src={getImageUrl(product.images[0].url)} alt={product.name} />
+                      //  className="w-120 h-90 object-contain"
                     ) : (
                       <Package className="w-16 h-16 text-slate-400 group-hover:scale-110 transition-transform duration-300" />
                     )}

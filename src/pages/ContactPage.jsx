@@ -133,8 +133,8 @@ function ContactPage() {
                   <Clock className={`w-5 h-5 mt-0.5 ${
                     theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
                   }`} />
-                  <div>
-                    <h3 className={`font-semibold mb-1 ${
+                  <div className='flex flex-col flex-1'>
+                    <h3 className={`font-semibold mb-1  ${
                       theme === 'dark' ? 'text-white' : 'text-slate-900'
                     }`}>
                       Business Hours

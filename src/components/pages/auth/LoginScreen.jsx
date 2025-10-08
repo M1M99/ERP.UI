@@ -4,7 +4,7 @@ import { LogOut, User, Shield, Settings, FilmIcon } from 'lucide-react';
 import { useContext, useState } from 'react';
 import { context } from '../../../context/AppContext';
 import axios from 'axios';
-import { useNavigate, useNavigation } from 'react-router-dom';
+import { Link, useNavigate, useNavigation } from 'react-router-dom';
 
 function Login() {
     let session = ''
@@ -149,7 +149,7 @@ const FormLogin = () => {
 
     return (
         <form method='post' onSubmit={(e) => { e.preventDefault(); loginHandle() }} >
-            <div className="flex items-center justify-center h-screen w-full px-5 sm:px-0" style={{marginTop:'-90px'}}>
+            <div className="flex items-center justify-center h-screen w-full px-5 sm:px-0" style={{ marginTop: '-90px' }}>
                 <div
                     className="flex bg-white rounded-lg shadow-lg border overflow-hidden max-w-sm lg:max-w-4xl w-full 
     transition-all duration-700 ease-out opacity-0 translate-y-8 animate-fadeIn"
@@ -249,19 +249,17 @@ const FormLogin = () => {
                                 </div>
                             </div>
                         </button>
-                        <div className="mt-4 flex items-center w-full text-center">
-                            <a
-                                href="#"
-                                className="text-xs text-gray-500 capitalize text-center w-full"
-                            >
-                                Don&apos;t have any account yet?
-                                <span className="text-blue-700"> Sign Up</span>
-                            </a>
-                        </div>
+                        <div className="mt-4 flex items-center w-full text-center justify-between">
+
+                            <p >Don&apos;t have any account yet?</p>
+                            <Link to='/register'>
+                                <span className="text-blue-700 mx-1">Sign Up</span>
+                            </Link>
                     </div>
                 </div>
-            </div >
-        </form>
+            </div>
+        </div >
+        </form >
     );
 };
 export default Login
