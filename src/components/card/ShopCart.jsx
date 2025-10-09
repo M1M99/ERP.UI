@@ -1,5 +1,4 @@
 import { MinusCircleIcon, PlusCircleIcon } from 'lucide-react';
-import React from 'react';
 import styled from 'styled-components';
 
 const CardShop = ({ product, onIncrease, onDecrease }) => {

@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 
-const Button = ({ text }) => {
+const Button = ({ text,onClick }) => {
     return (
         <StyledWrapper>
-            <button>{text}</button>
+            <button onClick={onClick}>{text}</button>
         </StyledWrapper>
     );
 }

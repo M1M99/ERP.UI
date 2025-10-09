@@ -1,4 +1,3 @@
-// import photo from '../public/login.jpg'
 import { Github, GithubIcon } from 'lucide-react';
 import { LogOut, User, Shield, Settings, FilmIcon } from 'lucide-react';
 import { useContext, useState } from 'react';

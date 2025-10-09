@@ -120,7 +120,7 @@ const FormRegister = () => {
             const res = await axios.post('http://localhost:8000/api/auth/register', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
-            if (res.status === 201) navigate('/');
+            if (res.status === 201) navigate('/login');
         } catch (err) {
             console.error(err);
             setError(err.response?.data?.detail || "Server error");

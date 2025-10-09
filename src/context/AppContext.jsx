@@ -34,9 +34,9 @@ export const AppContext = ({ children }) => {
     const removeFromCart = (id) =>
         setCart((prev) => prev.filter((p) => p.id !== id));
 
-    const clearCart = () => setCart([]);
+    const clearCart = () => { setCart([]); localStorage.removeItem('cart') };
     return (
-        <context.Provider value={{ user, setUser, theme, setTheme, cart, setCart, addToCart ,clearCart}}>
+        <context.Provider value={{ user, setUser, theme, setTheme, cart, setCart, addToCart, clearCart }}>
             {children}
         </context.Provider>
     );

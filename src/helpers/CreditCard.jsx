@@ -2,10 +2,14 @@ import React, { useContext, useState } from 'react';
 import styled from 'styled-components';
 import { context } from '../context/AppContext';
 import Button from './../components/shared/StyledButton'
+import { useNavigate } from 'react-router-dom';
+import { token } from './GetToken';
+import axios from 'axios';
 const CardCredit = () => {
-  const { user } = useContext(context)
+  const { user, cart } = useContext(context)
   const [numberCard, setNumberCard] = useState('')
   const [validDate, setValidDate] = useState('')
+  const navigator = useNavigate()
   const formatCardNumber = (num) => {
     return num
       .replace(/\D/g, '')
@@ -13,9 +17,42 @@ const CardCredit = () => {
       .trim();
   };
 
-  const formatDate = (num) => num.replace(/\D/g, '').replace(/(\d{2})(\d{0,2})/, '$1/$2');
+  const handleDateChange = (e) => {
+    const cleaned = e.target.value.replace(/\D/g, '').slice(0, 4);
+    const formatted = cleaned.replace(/(\d{2})(\d{0,2})/, '$1/$2');
+    setValidDate(formatted);
+  };
+ const handleConfirm = async (e) => {
+  e.preventDefault();
+  console.log('Confirm button clicked');
+  console.log('Cart:', cart);
+  console.log('Token:', token);
 
-  const stringStars = '****  ****  ****  ****'
+  const digits = numberCard.replace(/\D/g, '');
+  const [month, year] = validDate.split('/');
+
+  if (digits.length !== 16) { alert('Card number must be 16 digits.'); return; }
+  if (!month || !year || month.length !== 2 || year.length !== 2) { alert('Invalid expiration date.'); return; }
+
+  try {
+    await Promise.all(
+      cart.map(item => {
+        console.log(`Sending request for product ${item.id}`);
+        return axios.put(
+          `http://localhost:8000/api/products/${item.id}`,
+          { stock_quantity: item.stock_quantity - item.quantity },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+      })
+    );
+    alert('Order Confirmed Successfully!');
+    navigator('/');
+  } catch (err) {
+    console.error(err.response || err);
+    alert('Failed to update product stock!');
+  }
+}
+
   return (
     <StyledWrapper>
       <div className="flip-card">
@@ -75,7 +112,7 @@ const CardCredit = () => {
             </svg>
             <p className='number'>{numberCard ? formatCardNumber(numberCard) : '****    ****   ****   ****'}</p>
             <p className="valid_thru">VALID THRU</p>
-            <p className="date_8264">{validDate ? formatDate(validDate) : '* * / * *'}</p>
+            <p className="date_8264">{validDate ? validDate : '* * / * *'}</p>
             <p className="name">{user ? user.full_name.toUpperCase() : 'FULL NAME'}</p>
           </div>
           <div className="flip-card-back">
@@ -90,9 +127,16 @@ const CardCredit = () => {
 
       <div className='flex flex-1 justify-center my-10 flex-col gap-3'>
         <input type='number' maxLength={16} className='px-5 py-2 border-3 rounded-xl' value={numberCard} placeholder='PAN' onChange={(e) => setNumberCard(e.target.value)}></input>
-        <input type='text' className='px-5 py-2 border-3 rounded-xl' value={validDate} placeholder='MM/YY' onChange={(e) => setValidDate(e.target.value)}></input>
+        <input
+          type='text'
+          inputMode='numeric'
+          className='px-5 py-2 border-3 rounded-xl'
+          value={validDate}
+          placeholder='MM/YY'
+          onChange={handleDateChange}
+        />
       </div>
-      <Button text={'Confirm'} />
+      <Button text={'Confirm'} onClick={(e) => handleConfirm(e)} />
     </StyledWrapper>
   );
 }

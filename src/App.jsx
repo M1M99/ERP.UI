@@ -19,8 +19,10 @@ import HomePage from './pages/HomePage'
 import Register from './components/pages/auth/RegisterScreen'
 import SettingsPage from './pages/SettingsPage'
 import CartPage from './pages/CartPage'
-import Cart from './pages/CartStatus'
 import PaymentPage from './pages/PaymentPage'
+import ProductUpdate from './components/pages/product/UpdateProduct'
+import AdminOrders from './pages/CartStatus'
+import UserOrders from './components/pages/user/UserOrder'
 function Layout({ toast, setToast }) {
   return (
     <div className='layout'>
@@ -73,9 +75,11 @@ function App() {
         <Route path='contact' element={<ContactPage />} />
         <Route path='settings' element={<SettingsPage />} />
         <Route path='payment' element={<PaymentPage />} />
+        <Route path='/dashboard/orders' element={<UserOrders />} />
         <Route path='/cart' element={<CartPage />} />
-        <Route path='cartadmin' element={<Cart />} />
+        <Route path='/cartadmin' element={<AdminOrders />} />
         <Route path="/products" element={<Products />} />
+        <Route path="/product/:productId/update" element={<ProductUpdate />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/productscard" element={<ProductCard />} />
         <Route path="/products/new" element={<AddProductPage />} />

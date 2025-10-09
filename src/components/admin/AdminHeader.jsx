@@ -11,19 +11,15 @@ const AdminHeader = () => {
     const [activeLink, setActiveLink] = useState('/');
     const navigate = useNavigate();
     const data = useContext(context)
+    const role = data?.user?.role
     const navLinks = [
         { path: '/', label: 'Home' },
         { path: '/about', label: 'About' },
         { path: '/products', label: 'Products' },
-        { path: '/cart', label: 'Cart' },
+        { path: role =='admin' ?'/cartadmin':'/cart', label: role == 'admin'? 'Orders':'Cart' },
         { path: '/contact', label: 'Contact' },
     ];
-    // const defaultUser = {a
-    //     name: 'Admin User',
-    //     email: 'admin@example.com',
-    //     photoUrl: 'https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=200',
-    // };
-    // services/Logout.js
+
     const handleLogout = (navigate, setUser) => {
         localStorage.clear();
         setUser(null);
@@ -108,13 +104,13 @@ const AdminHeader = () => {
                                             <p className="text-xs text-gray-500 truncate">{currentUser && currentUser.email}</p>
                                         </div>
                                         <div className="py-2">
-                                            <a
-                                                href="#"
+                                            <Link
+                                                to={role == 'admin' ? '/cartadmin':'/dashboard/orders'}
                                                 className="flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150"
                                             >
                                                 <LayoutDashboard className="w-4 h-4 text-gray-400" />
                                                 <span>Dashboard</span>
-                                            </a>
+                                            </Link>
                                             <Link
                                                 to="/profile"
                                                 className="flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150"
