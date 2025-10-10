@@ -3,10 +3,24 @@ import { useEffect, useState } from "react";
 import Loader from '../helpers/Spinner'
 import { Mail, Shield, User } from "lucide-react";
 import { Link } from "react-router-dom";
+import UpdateUser from "../components/pages/user/UpdateUser";
 
 function Profile() {
   const [user, setUser] = useState(null);
+  const [editMode, setEditMode] = useState(false);
+  const handleCancelEdit = () => {
+    setEditMode(false);
+  };
 
+  const handleCancel = () => {
+    setEditMode(false);
+  };
+
+
+  const handleUpdate = (updatedUser) => {
+    setUser(updatedUser);
+    setEditMode(false);
+  };
   useEffect(() => {
     const token = localStorage.getItem('token');
     axios.get('http://localhost:8000/api/auth/me', {
@@ -106,7 +120,7 @@ function Profile() {
             </div>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-              <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+              <button onClick={() => setEditMode(true)} className="px-8 py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
                 Edit Profile
               </button>
               <button className="px-8 cursor-pointer py-3 bg-slate-700/50 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-600/50 hover:border-slate-500 transition-all duration-300 hover:scale-105">
@@ -120,7 +134,14 @@ function Profile() {
           <p className="text-slate-500 text-sm">
             Member since {new Date().getFullYear()}
           </p>
+          {editMode &&
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+              <div className="bg-gradient-to-br from-cyan-100 to-gray-100 p-8 rounded-2xl shadow-lg w-96">
+                <UpdateUser  userProp={user} onUpdate={handleUpdate} onCancel={handleCancel} />
+              </div>
+            </div>}
         </div>
+
       </div>
     </div>)
 }

@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Clock, DollarSign, Package, User, Calendar, Loader2, TrendingUp, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import { token } from '../../../helpers/GetToken';
+import { useLocation } from 'react-router-dom';
 
 function UserOrders() {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [updatingOrderId, setUpdatingOrderId] = useState(null);
+
     useEffect(() => {
+        const token = localStorage.getItem('token'); 
+        if (!token) return;
         const fetchOrders = async () => {
             try {
                 const res = await axios.get("http://localhost:8000/api/orders/my-orders", {
@@ -22,7 +26,6 @@ function UserOrders() {
                 setLoading(false);
             }
         };
-
         fetchOrders();
     }, []);
 

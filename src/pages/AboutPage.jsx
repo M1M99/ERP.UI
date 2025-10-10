@@ -1,8 +1,11 @@
 import { Target, Lightbulb, Rocket, CheckCircle2, Cloud, BarChart3, Headphones, Settings } from 'lucide-react';
+import { useContext } from 'react';
+import { context } from '../context/AppContext';
 
 const AboutPage = () => {
+  const { theme } = useContext(context)
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+    <div className={`min-h-screen bg-gradient-to-br ${theme == 'dark' ? 'from-gray-800 to-gray-950' : ' from-slate-50 via-blue-50 to-slate-100'}`}>
 
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-6xl mx-auto">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, XCircle, Clock, DollarSign, Package, User, Calendar, Loader2, TrendingUp, AlertCircle } from 'lucide-react';
-
+import { CheckCircle2, XCircle, Clock, DollarSign, Package, User, Calendar, Loader2, TrendingUp, AlertCircle, Import, DownloadIcon } from 'lucide-react';
+import { exportToExcel } from './../helpers/OrderToExcel'
 interface Order {
   id: number;
   total: number;
@@ -25,6 +25,7 @@ function AdminOrders() {
         });
         const data = await res.json();
         setOrders(data);
+        console.log(data)
       } catch (err) {
         console.error(err);
         setError('Failed to load orders');
@@ -268,8 +269,10 @@ function AdminOrders() {
             )}
           </section>
         </div>
+        <button onClick={() => exportToExcel(orders)}><DownloadIcon className='h-10 w-10 mt-6 bg-cyan-200 rounded-md p-1 cursor-pointer' /></button>
       </div>
-    </div>)}
+    </div>)
+}
 
 
 export default AdminOrders
