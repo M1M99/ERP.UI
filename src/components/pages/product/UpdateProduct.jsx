@@ -94,6 +94,7 @@ export default function ProductUpdate() {
             });
 
             setSuccessMsg("Product updated successfully!");
+            navigator(`/products/${productId}`)
             setTimeout(() => setSuccessMsg(""), 5000);
         } catch (err) {
             console.error(err);

@@ -65,7 +65,7 @@ export default function ProductCard({ product }) {
                     <span className="text-3xl font-bold text-gray-900 dark:text-white">${product.price}</span>
                     <div style={{ marginRight: '' }} className='flex flex-row items-center gap-2'>
                         {user?.role === 'admin' && <ButtonDelete onClick={() => { handleDelete(product.id); navigator('/') }} />}
-                        {user?.role === 'admin' && <UpdateButton onClick={() => navigator(`/ product / ${product.id} /update`)} />}
+                        {user?.role === 'admin' && <UpdateButton onClick={() => navigator(`/product/${product.id}/update`)} />}
                     </div >
                     {user?.role === 'user' && <button
                         onClick={() => { console.log('cart now: ', cart); addToCart(product) }} className="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">Add to cart</button>}

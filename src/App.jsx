@@ -23,6 +23,7 @@ import PaymentPage from './pages/PaymentPage'
 import ProductUpdate from './components/pages/product/UpdateProduct'
 import AdminOrders from './pages/CartStatus'
 import UserOrders from './components/pages/user/UserOrder'
+import AdminContactMessages from './pages/AdminContactMessages'
 function Layout({ toast, setToast }) {
   return (
     <div className='layout'>
@@ -75,6 +76,7 @@ function App() {
         <Route path='contact' element={<ContactPage />} />
         <Route path='settings' element={<SettingsPage />} />
         <Route path='payment' element={<PaymentPage />} />
+        <Route path="/admin/messages" element={<AdminContactMessages />} />
         <Route path='/dashboard/orders' element={<UserOrders />} />
         <Route path='/cart' element={<CartPage />} />
         <Route path='/cartadmin' element={<AdminOrders />} />

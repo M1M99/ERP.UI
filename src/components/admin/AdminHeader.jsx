@@ -16,8 +16,8 @@ const AdminHeader = () => {
         { path: '/', label: 'Home' },
         { path: '/about', label: 'About' },
         { path: '/products', label: 'Products' },
-        { path: role =='admin' ?'/cartadmin':'/cart', label: role == 'admin'? 'Orders':'Cart' },
-        { path: '/contact', label: 'Contact' },
+        { path: role == 'admin' ? '/cartadmin' : '/cart', label: role == 'admin' ? 'Orders' : 'Cart' },
+        { path: role == 'admin' ? '/admin/messages' : '/contact', label: role == 'admin' ? 'Messages' : 'Contact' },
     ];
 
     const handleLogout = (navigate, setUser) => {
@@ -105,7 +105,7 @@ const AdminHeader = () => {
                                         </div>
                                         <div className="py-2">
                                             <Link
-                                                to={role == 'admin' ? '/cartadmin':'/dashboard/orders'}
+                                                to={role == 'admin' ? '/cartadmin' : '/dashboard/orders'}
                                                 className="flex items-center space-x-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors duration-150"
                                             >
                                                 <LayoutDashboard className="w-4 h-4 text-gray-400" />
